@@ -1,0 +1,200 @@
+.clinic-walkin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.clinic-walkin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.clinic-walkin-form .clinic-card-title,
+.clinic-walkin-summary .clinic-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clinic-walkin-form .clinic-card-title svg {
+  color: #0d9488;
+}
+
+.clinic-input-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clinic-input-icon svg {
+  position: absolute;
+  left: 12px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.clinic-input-icon .clinic-input,
+.clinic-input-icon .clinic-select {
+  padding-left: 36px;
+}
+
+.clinic-walkin-slots {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 18px;
+}
+
+.clinic-walkin-slots-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.clinic-walkin-slots-head .clinic-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.clinic-inline-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.clinic-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.clinic-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 11px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #163452;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clinic-slot:hover:not(:disabled) {
+  border-color: #0d9488;
+  color: #0f766e;
+  background: #f0fdfa;
+}
+
+.clinic-slot.is-active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(13, 148, 136, 0.26);
+}
+
+.clinic-slot.is-taken,
+.clinic-slot:disabled {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.clinic-slot-tag {
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #b91c1c;
+}
+
+.clinic-walkin-actions {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 18px;
+}
+
+.clinic-walkin-summary-list {
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clinic-walkin-summary-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.clinic-walkin-summary-list > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.clinic-walkin-summary-list dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.clinic-walkin-summary-list dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #163452;
+  text-align: right;
+  word-break: break-word;
+}
+
+.clinic-walkin-days {
+  margin-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+}
+
+.clinic-walkin-day-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.clinic-day-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: #0f766e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.clinic-success-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1080px) {
+  .clinic-walkin-grid {
+    grid-template-columns: 1fr;
+  }
+}

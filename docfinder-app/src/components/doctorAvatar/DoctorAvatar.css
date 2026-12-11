@@ -1,0 +1,29 @@
+.doctor-avatar {
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.doctor-avatar.is-rounded {
+    border-radius: 50%;
+}
+
+.doctor-avatar-img {
+    display: block;
+    object-fit: cover;
+    background: #e6f5f6;
+}
+
+.doctor-avatar-fallback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #e6f5f6;
+    line-height: 0;
+}
+
+.doctor-avatar-fallback .doctor-avatar-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}

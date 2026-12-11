@@ -1,0 +1,30 @@
+DocFinder - Doctor Photos (doc-01.jpg ... doc-51.jpg)
+======================================================
+
+All 51 doctor photos in this folder are AI-generated realistic
+portraits (generated November 28, 2026). They are NOT real people
+and NOT stock photos, so there are no licenses, attributions or
+real-person privacy concerns, and every doctor has a unique face.
+
+Each portrait was generated to match the doctor's specialty and
+gender from JS/data.js:
+- Dental (01-03): dental clinic with dental chair
+- Dermatology (04-06): dermatology clinic with dermatoscope
+- Cardiology (07-09): stethoscope + ECG monitor background
+- Pediatrics (10-12): colorful children's clinic
+- Hematology (13-15): lab with blood tubes / microscope
+- Orthopedics (16-18): holding a bone/joint model
+- Ophthalmology (19-21): eye clinic with phoropter
+- Gynecology (22-24): women's health clinic
+- Psychiatry (25-27): psychiatrist office, blazer
+- Psychology (28-30): counseling office
+- Neurology (31-33): brain MRI background
+- Endocrinology (34-36): endocrinology clinic
+- ENT (37-39): ENT clinic with otoscope
+- Oncology (40-42): oncology clinic
+- Urology (43-45): urology clinic
+- Gastroenterology (46-48): endoscopy suite background
+- Pulmonology (49-51): chest X-ray background
+
+To replace any photo: overwrite the file Photos/doctors/doc-XX.jpg
+(keep the same filename, square-ish image works best).

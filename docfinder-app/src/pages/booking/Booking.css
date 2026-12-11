@@ -1,0 +1,572 @@
+:root {
+    --df-teal: #269e91;
+    --df-teal-dark: #1c8076;
+    --df-navy: #193d59;
+    --df-ink: #33424f;
+    --df-muted: #7a8a96;
+    --df-border: #e1e7eb;
+    --df-bg: #f5f8f9;
+}
+
+.booking-page {
+    padding: 110px 20px 60px;
+    min-height: 70vh;
+}
+
+.booking-container {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.booking-breadcrumb {
+    margin-bottom: 18px;
+}
+
+.booking-breadcrumb a {
+    color: var(--df-teal);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.booking-breadcrumb a:hover {
+    color: var(--df-teal-dark);
+}
+
+.booking-breadcrumb svg {
+    width: 15px;
+    height: 15px;
+}
+
+.booking-heading {
+    margin-bottom: 22px;
+}
+
+.booking-pill {
+    display: inline-block;
+    background: #e5f6f2;
+    color: var(--df-teal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.booking-heading h1 {
+    color: var(--df-navy);
+    font-size: 30px;
+    margin: 0 0 8px;
+}
+
+.booking-heading p {
+    color: var(--df-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.booking-message {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.booking-message.is-info {
+    background: #e8f4fd;
+    color: #1d6fa5;
+    border: 1px solid #c3e0f5;
+}
+
+.booking-message.is-error {
+    background: #fdecec;
+    color: #c0392b;
+    border: 1px solid #f5c6c6;
+}
+
+.booking-picker-card,
+.booking-doctor-card,
+.booking-calendar-card {
+    background: #fff;
+    border: 1px solid var(--df-border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(25, 61, 89, 0.05);
+}
+
+.booking-picker-card h2,
+.booking-calendar-card h2 {
+    color: var(--df-navy);
+    font-size: 17px;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.booking-picker-card h2 svg,
+.booking-calendar-card h2 svg {
+    width: 18px;
+    height: 18px;
+    color: var(--df-teal);
+}
+
+.booking-picker-card p {
+    color: var(--df-muted);
+    font-size: 13px;
+    margin: 0 0 14px;
+}
+
+.booking-picker-select {
+    width: 100%;
+    height: 44px;
+    border: 1px solid var(--df-border);
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--df-ink);
+    background: #fff;
+}
+
+.booking-picker-select:focus {
+    outline: 2px solid rgba(38, 158, 145, 0.35);
+    border-color: var(--df-teal);
+}
+
+.booking-doctor-card {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.booking-doctor-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--df-border);
+}
+
+.booking-doctor-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef4f3;
+    color: var(--df-teal);
+}
+
+.booking-doctor-placeholder svg {
+    width: 38px;
+    height: 38px;
+}
+
+.booking-doctor-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--df-teal);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.booking-doctor-verified svg {
+    width: 13px;
+    height: 13px;
+}
+
+.booking-doctor-info h2 {
+    color: var(--df-navy);
+    font-size: 20px;
+    margin: 4px 0 2px;
+}
+
+.booking-doctor-specialty {
+    color: var(--df-ink);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+
+.booking-doctor-clinic {
+    color: var(--df-muted);
+    font-size: 12px;
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.booking-doctor-clinic svg {
+    width: 13px;
+    height: 13px;
+}
+
+.booking-doctor-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--df-ink);
+}
+
+.booking-doctor-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.booking-doctor-meta svg {
+    width: 13px;
+    height: 13px;
+    color: var(--df-teal);
+}
+
+.dfcal-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.dfcal-pickers {
+    display: flex;
+    gap: 8px;
+    flex: 1;
+    justify-content: center;
+}
+
+.dfcal-month,
+.dfcal-year {
+    height: 38px;
+    border: 1px solid var(--df-border);
+    border-radius: 8px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--df-navy);
+    background: #fff;
+    cursor: pointer;
+}
+
+.dfcal-month:focus,
+.dfcal-year:focus {
+    outline: 2px solid rgba(38, 158, 145, 0.35);
+    border-color: var(--df-teal);
+}
+
+.dfcal-nav {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--df-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--df-navy);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.dfcal-nav svg {
+    width: 16px;
+    height: 16px;
+}
+
+.dfcal-nav:hover:not(:disabled) {
+    background: var(--df-teal);
+    border-color: var(--df-teal);
+    color: #fff;
+}
+
+.dfcal-nav:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.dfcal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.dfcal-weekdays span {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--df-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 4px 0;
+}
+
+.dfcal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.dfcal-day {
+    aspect-ratio: 1;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--df-ink);
+    cursor: pointer;
+    transition: 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dfcal-day:hover:not(:disabled):not(.is-blank) {
+    border-color: var(--df-teal);
+    color: var(--df-teal-dark);
+    background: #f0faf8;
+}
+
+.dfcal-day.is-blank {
+    background: transparent;
+    cursor: default;
+}
+
+.dfcal-day.is-past {
+    color: #c2ccd4;
+    cursor: not-allowed;
+    background: #fafbfc;
+}
+
+.dfcal-day.is-today {
+    border-color: var(--df-teal);
+    color: var(--df-teal-dark);
+    font-weight: 800;
+}
+
+.dfcal-day.is-selected {
+    background: var(--df-teal);
+    border-color: var(--df-teal);
+    color: #fff;
+}
+
+.dfcal-slots-wrap {
+    margin-top: 18px;
+    border-top: 1px solid var(--df-border);
+    padding-top: 16px;
+}
+
+.dfcal-slots-title {
+    color: var(--df-navy);
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+.dfcal-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dfcal-slots-hint {
+    color: var(--df-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.dfcal-slot {
+    border: 1px solid var(--df-border);
+    border-radius: 8px;
+    background: #fff;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--df-ink);
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.dfcal-slot:hover:not(:disabled) {
+    border-color: var(--df-teal);
+    color: var(--df-teal-dark);
+}
+
+.dfcal-slot.is-selected {
+    background: var(--df-teal);
+    border-color: var(--df-teal);
+    color: #fff;
+}
+
+.dfcal-slot.is-taken {
+    background: #f2f4f6;
+    color: #b3bec7;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.dfcal-summary {
+    margin-top: 16px;
+    background: #e5f6f2;
+    border: 1px solid #bfe6dd;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--df-teal-dark);
+    font-size: 13px;
+}
+
+.dfcal-summary svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.booking-confirm-row {
+    text-align: center;
+}
+
+.booking-confirm-btn {
+    background: var(--df-teal);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    height: 48px;
+    padding: 0 34px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.25s;
+}
+
+.booking-confirm-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.booking-confirm-btn:hover:not(:disabled) {
+    background: var(--df-teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(38, 158, 145, 0.3);
+}
+
+.booking-confirm-btn:disabled {
+    background: #b9c6cd;
+    cursor: not-allowed;
+}
+
+.booking-secure-note {
+    color: var(--df-muted);
+    font-size: 12px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.booking-secure-note svg {
+    width: 13px;
+    height: 13px;
+}
+
+.footer {
+    background: var(--df-navy);
+    color: #cfd9e0;
+    padding: 40px 20px 0;
+    margin-top: 40px;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 30px;
+}
+
+.footer-brand img {
+    max-width: 180px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.footer-col a {
+    color: #cfd9e0;
+    text-decoration: none;
+}
+
+.footer-col a:hover {
+    color: #fff;
+}
+
+.footer-contact svg {
+    width: 13px;
+    height: 13px;
+    margin-right: 6px;
+    vertical-align: -2px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 30px;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-doctor-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .booking-doctor-clinic,
+    .booking-doctor-meta {
+        justify-content: center;
+    }
+}
+
+.dfcal-summary[hidden],
+.booking-doctor-card[hidden],
+.booking-picker-card[hidden],
+.booking-message[hidden] {
+    display: none;
+}

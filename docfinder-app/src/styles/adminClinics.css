@@ -1,0 +1,223 @@
+.admin-clinic-review {
+  border: 1px solid #dbe7ea;
+}
+
+.admin-clinic-review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-clinic-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  margin-left: 10px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--teal-color);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.admin-clinic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.admin-clinic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  transition: 0.15s;
+}
+
+.admin-clinic-card:hover {
+  border-color: #bfe6dd;
+  box-shadow: 0 12px 28px rgba(22, 52, 82, 0.08);
+}
+
+.admin-clinic-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-clinic-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #e6f5f2;
+  color: var(--teal-color);
+}
+
+.admin-clinic-card-title h6 {
+  margin: 0 0 2px;
+  color: var(--navy-color);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.admin-clinic-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.admin-clinic-badge.is-verified,
+.admin-doctor-status.is-verified {
+  background: #e6f5f2;
+  color: var(--teal-color);
+}
+
+.admin-clinic-badge.is-pending,
+.admin-doctor-status.is-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.admin-clinic-badge.is-rejected,
+.admin-doctor-status.is-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin-clinic-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #475569;
+  font-size: 0.82rem;
+}
+
+.admin-clinic-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.admin-clinic-meta svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--teal-color);
+}
+
+.admin-clinic-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.admin-clinic-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.admin-clinic-btn-view {
+  border-color: #dbe7ea;
+  background: #ffffff;
+  color: var(--navy-color);
+}
+
+.admin-clinic-btn-view:hover {
+  background: #e6f5f2;
+  color: var(--teal-color);
+}
+
+.admin-clinic-btn-approve {
+  background: var(--teal-color);
+  color: #ffffff;
+}
+
+.admin-clinic-btn-approve:hover {
+  background: #0b7a70;
+}
+
+.admin-clinic-btn-reject {
+  border-color: #fecaca;
+  background: #ffffff;
+  color: #b91c1c;
+}
+
+.admin-clinic-btn-reject:hover {
+  background: #fee2e2;
+}
+
+.admin-clinic-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-clinic-empty {
+  margin: 0;
+  padding: 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.admin-clinic-rejected {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed #dbe7ea;
+}
+
+.admin-clinic-subtitle {
+  margin: 0 0 14px;
+  color: var(--navy-color);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.admin-clinic-modal-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #e6f5f2;
+  color: var(--teal-color);
+}
+
+@media (max-width: 576px) {
+  .admin-clinic-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,106 @@
+.clinic-filters {
+  margin-bottom: 20px;
+}
+
+.clinic-filters .clinic-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clinic-filters .clinic-card-title svg {
+  color: #0d9488;
+}
+
+.clinic-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.clinic-filter-reset {
+  justify-content: flex-end;
+}
+
+.clinic-appointments-card {
+  padding: 12px;
+}
+
+.clinic-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.clinic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.clinic-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.clinic-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.clinic-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.clinic-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.clinic-queue-pill {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  background: #163452;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.clinic-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.clinic-cell-strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: #163452;
+  white-space: nowrap;
+}
+
+.clinic-cell-muted {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.clinic-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

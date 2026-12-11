@@ -1,0 +1,41 @@
+.pa-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.pa-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pa-notice.is-success {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.pa-notice.is-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.pa-cancel-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pa-cancel-question {
+  color: #163452;
+  font-size: 12px;
+  font-weight: 600;
+}

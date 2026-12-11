@@ -1,0 +1,499 @@
+.docdash-page {
+  min-height: 75vh;
+  background: #f8fafc;
+  padding: 32px 20px 56px;
+}
+
+.docdash-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.docdash-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.docdash-top-bar h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  color: #163452;
+}
+
+.docdash-top-bar p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.docdash-public-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #163452;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.docdash-public-link:hover {
+  border-color: #0d9488;
+  color: #0d9488;
+}
+
+.docdash-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.docdash-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.docdash-stat-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.docdash-stat-card.is-total {
+  background: #f0fdfa;
+  border-color: #99f6e4;
+}
+
+.docdash-stat-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.docdash-stat-count {
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.docdash-stat-amount {
+  font-size: 13px;
+  color: #0d9488;
+  font-weight: 700;
+}
+
+.docdash-main-grid {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.docdash-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.docdash-section-head {
+  margin-bottom: 18px;
+}
+
+.docdash-section-head h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  color: #163452;
+}
+
+.docdash-section-head p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.docdash-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.docdash-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.docdash-profile-head h2 {
+  margin: 6px 0 0;
+  font-size: 18px;
+  color: #163452;
+}
+
+.docdash-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.docdash-badge.is-verified {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.docdash-badge.is-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.docdash-meta-list p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.docdash-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.docdash-sidebar-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: #f8fafc;
+  color: #163452;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.docdash-sidebar-nav button:hover {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+
+.docdash-sidebar-nav button.is-active {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+.docdash-alert {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.docdash-alert.is-info {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.docdash-alert.is-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.docdash-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.docdash-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.docdash-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.docdash-field input,
+.docdash-field textarea,
+.docdash-field select {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #0f172a;
+  background: #ffffff;
+  font-family: inherit;
+}
+
+.docdash-days-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.docdash-day-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.docdash-day-chip.is-selected {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+.docdash-photo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.docdash-edit-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.docdash-upload-btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #163452;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.docdash-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.docdash-primary-btn,
+.docdash-secondary-btn,
+.docdash-rx-btn,
+.docdash-danger-btn,
+.docdash-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.docdash-primary-btn {
+  background: #0d9488;
+  color: #ffffff;
+  font-size: 14px;
+  padding: 10px 20px;
+}
+
+.docdash-primary-btn:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.docdash-secondary-btn {
+  background: #163452;
+  color: #ffffff;
+}
+
+.docdash-rx-btn {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.docdash-danger-btn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.docdash-ghost-btn {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.docdash-rx-box {
+  background: #f8fafc;
+  border: 1px solid #99f6e4;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.docdash-rx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.docdash-rx-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 16px;
+  color: #163452;
+}
+
+.docdash-rx-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.docdash-apt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.docdash-apt-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  flex-wrap: wrap;
+}
+
+.docdash-apt-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.docdash-apt-top strong {
+  color: #163452;
+  font-size: 15px;
+}
+
+.docdash-status-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.docdash-status-pill.is-upcoming,
+.docdash-status-pill.is-confirmed {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.docdash-status-pill.is-completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.docdash-status-pill.is-cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.docdash-apt-date {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.docdash-apt-notes {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #334155;
+}
+
+.docdash-apt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.docdash-empty-box {
+  padding: 28px;
+  text-align: center;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .docdash-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .docdash-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .docdash-stats-grid,
+  .docdash-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

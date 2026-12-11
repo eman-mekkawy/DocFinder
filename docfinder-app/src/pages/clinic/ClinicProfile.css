@@ -1,0 +1,79 @@
+.clinic-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.clinic-profile-form .clinic-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clinic-profile-form .clinic-card-title svg {
+  color: #0d9488;
+}
+
+.clinic-hours-preview {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.clinic-closed-add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.clinic-closed-add .clinic-input {
+  max-width: 220px;
+}
+
+.clinic-closed-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.clinic-closed-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.clinic-closed-remove {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: #b91c1c;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.clinic-closed-remove:hover {
+  background: #fecaca;
+}
+
+.clinic-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+}

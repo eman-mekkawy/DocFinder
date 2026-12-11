@@ -1,0 +1,479 @@
+.clinic-shell {
+  --navy-color: #163452;
+  --navy-deep: #0f2438;
+  --navy-soft: #234b70;
+  --teal-color: #0d9488;
+  --teal-dark: #0f766e;
+  --teal-soft: #ccfbf1;
+  --clinic-bg: #f4f7fb;
+  --clinic-border: #e2e8f0;
+  --clinic-ink: #1e293b;
+  --clinic-muted: #64748b;
+  min-height: 100vh;
+  background: var(--clinic-bg);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--clinic-ink);
+}
+
+.clinic-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 264px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px;
+  background: linear-gradient(180deg, var(--navy-color), var(--navy-deep));
+  color: #e2e8f0;
+  z-index: 100;
+}
+
+.clinic-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  padding: 0 8px 18px;
+}
+
+.clinic-brand svg {
+  color: var(--teal-color);
+  flex-shrink: 0;
+}
+
+.clinic-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.clinic-brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.clinic-brand-role {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7dd3c7;
+  margin-top: 3px;
+}
+
+.clinic-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 4px 20px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.clinic-identity-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.clinic-identity-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.clinic-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.clinic-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #b6c5d6;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.clinic-nav-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.clinic-nav-link.is-active {
+  background: var(--teal-color);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.32);
+}
+
+.clinic-nav-link-home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #b6c5d6;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.clinic-nav-link-home:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.clinic-nav-link-home.is-active {
+  background: var(--teal-color);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.32);
+}
+
+.clinic-sidebar-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 14px;
+}
+
+.clinic-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  color: #fca5a5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clinic-logout:hover {
+  background: rgba(248, 113, 113, 0.12);
+  color: #fecaca;
+}
+
+.clinic-main {
+  margin-left: 264px;
+  min-height: 100vh;
+  padding: 32px 36px 56px;
+}
+
+.clinic-page {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.clinic-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.clinic-page-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--navy-color);
+}
+
+.clinic-page-subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--clinic-muted);
+}
+
+.clinic-card {
+  background: #ffffff;
+  border: 1px solid var(--clinic-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 14px 34px rgba(22, 52, 82, 0.06);
+}
+
+.clinic-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.clinic-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy-color);
+}
+
+.clinic-card-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--clinic-muted);
+}
+
+.clinic-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.clinic-badge.is-approved,
+.clinic-badge.is-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.clinic-badge.is-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.clinic-badge.is-confirmed {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.clinic-badge.is-checked-in {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.clinic-badge.is-in-consultation {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.clinic-badge.is-cancelled,
+.clinic-badge.is-rejected {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.clinic-badge.is-rescheduled {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.clinic-badge.is-neutral {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.clinic-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.clinic-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.clinic-btn-primary {
+  background: var(--teal-color);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.26);
+}
+
+.clinic-btn-primary:hover:not(:disabled) {
+  background: var(--teal-dark);
+}
+
+.clinic-btn-navy {
+  background: var(--navy-color);
+  color: #ffffff;
+}
+
+.clinic-btn-navy:hover:not(:disabled) {
+  background: var(--navy-soft);
+}
+
+.clinic-btn-ghost {
+  background: #ffffff;
+  border-color: var(--clinic-border);
+  color: var(--navy-color);
+}
+
+.clinic-btn-ghost:hover:not(:disabled) {
+  border-color: var(--teal-color);
+  color: var(--teal-dark);
+}
+
+.clinic-btn-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.clinic-btn-danger:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.clinic-btn-sm {
+  padding: 7px 12px;
+  font-size: 13px;
+  border-radius: 9px;
+}
+
+.clinic-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.clinic-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.clinic-field.is-wide {
+  grid-column: 1 / -1;
+}
+
+.clinic-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy-color);
+}
+
+.clinic-input,
+.clinic-select {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--clinic-border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--clinic-ink);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clinic-input:focus,
+.clinic-select:focus {
+  border-color: var(--teal-color);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+}
+
+.clinic-help {
+  font-size: 12px;
+  color: var(--clinic-muted);
+}
+
+.clinic-alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.clinic-alert.is-error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.clinic-alert.is-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.clinic-alert.is-info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.clinic-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--clinic-muted);
+  font-size: 14px;
+}
+
+.clinic-loading {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--clinic-muted);
+  font-size: 14px;
+}
+
+.clinic-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 980px) {
+  .clinic-sidebar {
+    position: static;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .clinic-brand {
+    padding: 0;
+  }
+
+  .clinic-identity {
+    display: none;
+  }
+
+  .clinic-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    flex: 1 1 100%;
+  }
+
+  .clinic-nav-link {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .clinic-sidebar-footer {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .clinic-main {
+    margin-left: 0;
+    padding: 24px 18px 48px;
+  }
+}
