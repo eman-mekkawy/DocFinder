@@ -6,6 +6,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+server-log.txt
+server-output.txt
+syntax_error.txt
+
+# Environment variables
+.env
+.env.*
 
 node_modules
 dist
