@@ -16,6 +16,7 @@ A responsive full-stack web application designed to bridge the gap between patie
 
 ![DocFinder Architecture & Workflow](workflow-architecture.jpeg)
 ![DocFinder Repository & Folder Structure](project-structure.jpeg)
+![DocFinder Testing & Quality Assurance](testing-qa-overview.jpeg)
 
 ## Tech Stack
 
