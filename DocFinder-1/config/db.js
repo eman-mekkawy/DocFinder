@@ -5,6 +5,7 @@ let cachedPromise = null;
 async function connectDB() {
   const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
   if (!uri) {
+    console.error("MONGODB_URI is missing in environment variables");
     throw new Error("MONGODB_URI is missing in environment variables");
   }
 
@@ -20,9 +21,11 @@ async function connectDB() {
 
   try {
     await cachedPromise;
+    console.log("Connected to MongoDB");
     return mongoose.connection;
   } catch (err) {
     cachedPromise = null;
+    console.error("MongoDB connection error:", err.message);
     throw err;
   }
 }
