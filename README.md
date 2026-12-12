@@ -118,3 +118,11 @@ A responsive full-stack web application designed to bridge the gap between patie
    ```bash
    cd DocFinder-1
    npm install
+   Configure environment variables in .env (PORT, MONGO_URI, JWT_SECRET).Seed initial data (if applicable):Bashnpm run seed
+Start the backend server:Bashnpm run dev
+The API runs on http://localhost:5000 (health check: GET http://localhost:5000/api/health).Frontend Setup (docfinder-app/)Install dependencies:Bashcd docfinder-app
+npm install
+Start the development server:Bashnpm run dev
+The app runs on http://localhost:5173.Run linting and production build checks:Bashnpx eslint src
+npm run build
+API EndpointsMethod & PathDescriptionGET /api/healthHealth check with database connection statusPOST /api/auth/signupRegister a new userPOST /api/auth/loginAuthenticate user and issue tokenGET /api/auth/meGet current authenticated user profilePUT /api/auth/profileUpdate current user profileGET /api/usersGet all users (admin)GET /api/users/:idGet user by IDPUT /api/users/:idUpdate user by IDGET /api/clinicsGet all clinicsGET /api/clinics/:idGet clinic details by IDGET /api/doctorsGet doctors list with filtersGET /api/doctors/:idGet doctor profile by IDPOST /api/appointmentsBook a new appointmentGET /api/appointmentsGet user appointmentsPUT /api/appointments/:idReschedule or cancel an appointmentGET /api/admin/analyticsGet admin analytics and reportsGET /api/recordsGet medical records based on role/accessGET /api/reviewsGet doctor reviewsVerification & NotesQuality Checks: Frontend ESLint (npx eslint src), Vite production build (npm run build), and backend syntax checks (node --check) are verified.UI & Preferences: Supports light/dark theme (docfinder_theme) and language (docfinder_lang) preferences with modular stylesheets.Security: Keep .env files and credentials out of version control; ensure Drive folders are shared appropriately (Anyone with the link for viewers).🩺 DocFinder — Connecting patients with the care they need, efficiently and conveniently.
