@@ -1,9 +1,12 @@
 const mongoose = require("mongoose");
 const User = require("./models/users/User");
 
-const MONGODB_URI =
-  process.env.MONGODB_URI ||
-  "mongodb+srv://emanmohammedmekkawy_db_user:DocFinder2026@cluster0.qv4xffn.mongodb.net/docfinder?retryWrites=true&w=majority";
+const MONGODB_URI = process.env.MONGODB_URI;
+
+if (!MONGODB_URI) {
+  console.error("ERROR: MONGODB_URI environment variable is not set.");
+  process.exit(1);
+}
 
 const ADMIN_EMAIL = "admin@docfinder.com";
 const ADMIN_PASSWORD = "Admin@2026";

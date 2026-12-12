@@ -1,6 +1,3 @@
-// Permissions that can be granted to non-super admin accounts. Super admins
-// bypass this list entirely, so keeping it centralized avoids drift between the
-// API, the seed script, and the admin team UI.
 const ADMIN_PERMISSIONS = [
   'manage_doctors',
   'manage_clinics',

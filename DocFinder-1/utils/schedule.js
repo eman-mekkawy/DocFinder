@@ -1,7 +1,3 @@
-// Shared helpers for doctor schedules. Times are stored in the database as
-// 24-hour `HH:mm` strings, while appointment slots keep the existing
-// `hh:mm AM/PM` display format used across the app.
-
 const DAY_KEYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 const DEFAULT_WORKING_DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'];
@@ -42,9 +38,6 @@ function normalizeDay(value) {
   return DAY_ALIASES[key] || null;
 }
 
-/**
- * Converts either `HH:mm` or `hh:mm AM/PM` into minutes after midnight.
- */
 function timeToMinutes(value) {
   const text = cleanText(value);
   if (!text) return null;
@@ -74,10 +67,6 @@ function minutesToTime(minutes) {
   return `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`;
 }
 
-/**
- * Formats minutes after midnight as `hh:mm AM/PM`, which is the format used
- * by stored appointments, seed data and the booking UI.
- */
 function minutesToSlotLabel(minutes) {
   const total = ((Number(minutes) % 1440) + 1440) % 1440;
   let hours = Math.floor(total / 60);
@@ -125,11 +114,6 @@ function daysInRange(fromDay, toDay) {
   }
   return days;
 }
-
-/**
- * Reads a working-day range prefix such as "Sat - Thu:" from a display
- * workingHours string. Returns an empty array when no range is present.
- */
 function parseClinicWorkingDayRange(workingHoursText) {
   const text = cleanText(workingHoursText);
   if (!text) return [];
@@ -138,10 +122,6 @@ function parseClinicWorkingDayRange(workingHoursText) {
   return daysInRange(match[1], match[2]);
 }
 
-/**
- * Resolves the days a clinic is open. Explicit fromDay/toDay wins, then an
- * explicit workingDays list, then a day range embedded in workingHours.
- */
 function resolveClinicWorkingDays(clinic) {
   if (!clinic) return [...DAY_KEYS];
 
@@ -166,11 +146,6 @@ function resolveClinicWorkingDays(clinic) {
   return [...DAY_KEYS];
 }
 
-/**
- * Parses a clinic workingHours string such as "09:00 AM - 09:00 PM" or the
- * seeded "Sat - Thu: 09:00 AM - 10:00 PM" form. The first two clock times in
- * the text are treated as the opening and closing time.
- */
 function parseClinicWorkingHours(workingHoursText) {
   const empty = {
     opensAtMin: null,
@@ -202,12 +177,6 @@ function parseClinicWorkingHours(workingHoursText) {
     toDay: null,
   };
 }
-
-/**
- * Coerces a stored schedule (or a request body) into a complete schedule.
- * Missing or malformed values receive sensible defaults so legacy doctors and
- * newly registered accounts always have a usable schedule.
- */
 function normalizeSchedule(rawSchedule, fallbackDuration) {
   const source = rawSchedule && typeof rawSchedule === 'object' ? rawSchedule : {};
 
@@ -247,12 +216,6 @@ function isWorkingDay(schedule, dateISO) {
   const day = dayKeyForDate(dateISO);
   return Boolean(day && normalized.workingDays.includes(day));
 }
-
-/**
- * Builds every slot a doctor offers on a date, intersected with the clinic's
- * operating hours. Returns an empty array when the doctor does not work that
- * day or the date is invalid.
- */
 function generateSlots(schedule, dateISO, clinicWorkingHours) {
   const normalized = normalizeSchedule(schedule);
   if (!isWorkingDay(normalized, dateISO)) return [];
@@ -262,7 +225,6 @@ function generateSlots(schedule, dateISO, clinicWorkingHours) {
   const step = normalized.consultationDuration;
   if (start == null || end == null || end <= start || step < 5) return [];
 
-  // Clinic boundary: clip the effective start/end to the clinic's window.
   const clinicOpen = clinicWorkingHours?.opensAtMin;
   const clinicClose = clinicWorkingHours?.closesAtMin;
 
@@ -282,12 +244,6 @@ function isSlotInSchedule(schedule, dateISO, timeSlot, clinicWorkingHours) {
   if (!requested) return false;
   return generateSlots(schedule, dateISO, clinicWorkingHours).includes(requested);
 }
-
-/**
- * Returns the day-key range (fromDay, toDay) for a given dateISO string,
- * based on a clinic's working-days range. If the clinic has no explicit
- * workingDays range, returns null for both (meaning every day is allowed).
- */
 function dayRangeForDate(dateISO, clinicWorkingDays) {
   if (!clinicWorkingDays || clinicWorkingDays.length === 0) return { fromDay: null, toDay: null };
 
@@ -296,12 +252,6 @@ function dayRangeForDate(dateISO, clinicWorkingDays) {
 
   const idx = clinicWorkingDays.indexOf(day);
   if (idx === -1) return { fromDay: null, toDay: null };
-
-  // Determine if the workingDays list represents a contiguous range.
-  // We support two patterns:
-  // 1. A simple list: ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
-  // 2. A range spec stored as fromDay/toDay on the clinic; for now we just
-  //    check inclusion in the list.
   return { fromDay: day, toDay: day };
 }
 

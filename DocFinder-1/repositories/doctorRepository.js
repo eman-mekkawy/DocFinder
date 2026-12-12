@@ -17,7 +17,6 @@ async function findApprovedDoctors(filters = {}) {
 }
 
 async function findPendingDoctors() {
-  // Admins need the uploaded verification proof; public doctor queries do not.
   return Doctor.find({ approved: false }).select('+proof').sort({ id: 1 }).lean();
 }
 

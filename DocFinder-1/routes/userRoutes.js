@@ -49,8 +49,6 @@ async function submitReview(req, res) {
     if (!user) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
-
-    // Determine if this is a doctor or clinic review
     let isDoctorReview = false;
     let entityId = null;
     let entityName = '';
@@ -94,26 +92,10 @@ async function submitReview(req, res) {
       if (!clinic) {
         return res.status(404).json({ error: 'Clinic not found' });
       }
-
-      // For clinics, check completed appointments with any doctor at that clinic
       const appointments = await findAppointmentsByDoctorAndPatient(
         user._id,
         null
       );
-      // We need to check if the patient has any completed appointment
-      // at this clinic. We'll look for appointments where the clinic matches.
-      // The appointment model has clinic field.
-
-      // Actually, let's check appointments by looking at the patient's appointments
-      // and seeing if any have this clinic. But the appointment model doesn't
-      // directly store clinicId in a simple way for all appointments.
-      // Let's use a different approach: check if there are any completed appointments
-      // for this patient, and then check if the clinic matches.
-
-      // For now, let's query appointments and filter by clinic name in the text
-      // This is a simplification - in a full implementation, we'd store clinicId
-      // on appointments more explicitly.
-
       reviewRepoFunc = findReviewByClinicAndPatient;
       updateEntityFunc = async (entityId) => {
         return Clinic.findOneAndUpdate(
@@ -134,16 +116,12 @@ async function submitReview(req, res) {
     } else {
       return res.status(400).json({ error: 'Either doctorId or clinicId is required' });
     }
-
-    // Check for existing review
     const existingReview = await reviewRepoFunc(entityId, user._id);
     if (existingReview) {
       return res.status(409).json({
         error: 'You have already submitted a review for this ' + (isDoctorReview ? 'doctor' : 'clinic'),
       });
     }
-
-    // Validate completed appointment
     if (isDoctorReview) {
       const appointments = await findAppointmentsByDoctorAndPatient(
         user._id,
@@ -159,8 +137,6 @@ async function submitReview(req, res) {
         });
       }
     } else {
-      // For clinic reviews, check if patient has completed appointment at this clinic
-      // We'll check the patient's completed appointments and see if any match the clinic
       const patientAppointments = await findAppointmentsByDoctorAndPatient(user._id, null);
       const hasCompleted = patientAppointments.some(
         (apt) =>
@@ -198,10 +174,7 @@ async function submitReview(req, res) {
       throw err;
     }
 
-    // Update the entity's aggregate rating and review count
     const updatedEntity = await updateEntityFunc(entityId);
-
-    // Push to user's submittedReviews
     const updateData = {
       $push: {
         submittedReviews: {

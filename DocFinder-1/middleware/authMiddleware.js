@@ -42,7 +42,6 @@ async function optionalProtect(req, res, next) {
       req.user = user;
     }
   } catch (err) {
-    // Public routes proceed anonymously when no valid token is supplied.
   }
   next();
 }
@@ -57,12 +56,6 @@ function authorizeRoles(...allowedRoles) {
     next();
   };
 }
-
-/**
- * Restricts an admin route to accounts with a specific granular permission.
- * Super admins always pass. Non-admin roles are rejected so this middleware
- * cannot accidentally grant access to patients/doctors/managers.
- */
 function requirePermission(permission) {
   return (req, res, next) => {
     if (!req.user) {

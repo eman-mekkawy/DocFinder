@@ -21,9 +21,6 @@ async function findAppointmentsForPatient(userId, email) {
   return Appointment.find(scope).sort({ date: 1, timeSlot: 1, id: 1 }).lean();
 }
 
-/**
- * Find appointments for a specific patient and doctor.
- */
 async function findAppointmentsByDoctorAndPatient(userId, doctorId) {
   if (userId == null || doctorId == null) return [];
   return Appointment.find({
@@ -131,7 +128,6 @@ async function createAppointment(data) {
   try {
     return await Appointment.create(data);
   } catch (err) {
-    // A different request may have taken the same numeric id in the meantime.
     if (err && err.code === 11000 && err.keyPattern && err.keyPattern.id) {
       const lastId = await getLastAppointmentId();
       return Appointment.create({ ...data, id: lastId + 1 });
@@ -156,10 +152,6 @@ async function rescheduleAppointmentByNumericId(appointmentId, updates) {
   ).lean();
 }
 
-/**
- * Updates an appointment regardless of its current status. Used by the admin
- * queue to re-confirm cancelled bookings and to toggle status explicitly.
- */
 async function updateAppointmentByNumericId(appointmentId, updates) {
   return Appointment.findOneAndUpdate(
     { id: Number(appointmentId) },

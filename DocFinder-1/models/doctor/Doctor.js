@@ -2,15 +2,12 @@ const mongoose = require('mongoose');
 
 const doctorScheduleSchema = new mongoose.Schema(
   {
-    // Three-letter day keys: Sat, Sun, Mon, Tue, Wed, Thu, Fri.
     workingDays: {
       type: [String],
       default: () => ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu'],
     },
-    // Daily working window stored as 24-hour `HH:mm`.
     startTime: { type: String, default: '09:00' },
     endTime: { type: String, default: '17:00' },
-    // Length of one consultation in minutes.
     consultationDuration: { type: Number, default: 30, min: 5 },
   },
   { _id: false }
@@ -36,8 +33,6 @@ const doctorSchema = new mongoose.Schema(
     rating: { type: Number, default: 4.8 },
     reviews: { type: Number, default: 0 },
     experienceYears: { type: Number, default: 8 },
-    // Kept for backwards compatibility with older clients; it mirrors
-    // schedule.consultationDuration.
     duration: { type: Number, default: 30 },
     schedule: {
       type: doctorScheduleSchema,
@@ -61,16 +56,10 @@ const doctorSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
-// Numeric `id` is the public identifier. Legacy documents from older versions
-// may not have one, so the unique indexes are partial and ignore those rows.
 doctorSchema.index(
   { id: 1 },
   { unique: true, partialFilterExpression: { id: { $type: 'number' } } }
 );
-
-// One profile per registered user. Seeded/legacy doctors keep `userId` null and
-// are excluded by the partial filter.
 doctorSchema.index(
   { userId: 1 },
   { unique: true, partialFilterExpression: { userId: { $type: 'objectId' } } }

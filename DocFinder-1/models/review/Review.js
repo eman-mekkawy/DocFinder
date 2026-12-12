@@ -45,7 +45,6 @@ const reviewSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Ensure either doctorId or clinicId is present, but not both
 reviewSchema.pre('save', function (next) {
   const hasDoctor = this.doctorId != null;
   const hasClinic = this.clinicId != null;

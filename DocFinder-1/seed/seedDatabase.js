@@ -12,8 +12,6 @@ const { findUserByEmail, updateUserById } = require('../repositories/userReposit
 const { isWorkingDay } = require('../utils/schedule');
 const { ADMIN_PERMISSIONS } = require('../utils/permissions');
 
-// Demo accounts printed at the end of a seed run. The seed keeps these in sync
-// so the published credentials always work, even on databases seeded before.
 const demoUsers = [
   {
     name: 'System Admin',
@@ -21,8 +19,6 @@ const demoUsers = [
     password: 'AdminPassword123',
     role: 'admin',
     phone: '01000000001',
-    // The seeded account is the platform owner: it always bypasses granular
-    // permissions, but the full set is stored so the team UI is populated.
     isSuperAdmin: true,
     permissions: ADMIN_PERMISSIONS,
   },

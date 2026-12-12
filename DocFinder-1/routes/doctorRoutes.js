@@ -40,9 +40,6 @@ router.patch(
   authorizeRoles('doctor', 'admin'),
   updateDoctorProfile
 );
-
-// Admin doctor directory mutations. Both are gated by `manage_doctors` so a
-// sub-admin without that permission cannot create or remove profiles.
 router.post(
   '/',
   protect,

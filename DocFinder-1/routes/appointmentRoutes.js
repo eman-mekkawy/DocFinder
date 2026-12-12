@@ -11,8 +11,6 @@ const {
   updateAppointmentNotes,
 } = require('../controllers/appointmentController');
 const { protect } = require('../middleware/authMiddleware');
-
-// Slot availability is public so visitors can browse times before signing in.
 router.get('/availability', getAvailability);
 
 router.use(protect);

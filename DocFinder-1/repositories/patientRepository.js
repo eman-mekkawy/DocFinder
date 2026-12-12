@@ -29,10 +29,6 @@ function mostFrequentClinic(clinics) {
   return best;
 }
 
-/**
- * Builds appointment summaries keyed by patient user id and email so the
- * directory can show booking counts without one query per patient.
- */
 async function getBookingSummaries() {
   const rows = await Appointment.aggregate([
     {

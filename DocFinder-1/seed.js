@@ -1,8 +1,11 @@
 const mongoose = require("mongoose");
 
-const MONGODB_URI =
-  process.env.MONGODB_URI ||
-  "mongodb+srv://emanmohammedmekkawy_db_user:DocFinder2026@cluster0.qv4xffn.mongodb.net/docfinder?retryWrites=true&w=majority";
+const MONGODB_URI = process.env.MONGODB_URI;
+
+if (!MONGODB_URI) {
+  console.error("ERROR: MONGODB_URI environment variable is not set.");
+  process.exit(1);
+}
 
 const CLINICS = [
   { id: 0, name: "Al Noor Clinic", city: "Cairo", area: "Nasr City", rating: 4.9, reviews: 312, image: "/photos/Al Noor Clinic.png", color: "blue", phone: "+20 100 234 5678", hours: "Sat - Thu: 9:00 AM - 10:00 PM" },
