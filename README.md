@@ -1,3 +1,4 @@
+
 # 🩺 DocFinder — Smart Clinic & Appointment System
 
 A responsive full-stack web application designed to bridge the gap between patients and medical clinics, offering smart appointment scheduling, doctor discovery, queue management, and role-based workflows for patients, doctors, clinic managers, and administrators.
@@ -10,6 +11,11 @@ A responsive full-stack web application designed to bridge the gap between patie
 - **Complete Project Drive Folder (Google Drive):** [Open DocFinder Drive](https://drive.google.com/drive/folders/11ANuFCsbFZ5MkSxK6atELJLOORMBExPd?usp=sharing)
 - **UI/UX Mockups Folder (Google Drive):** [Open UI/UX Mockups](https://drive.google.com/drive/folders/10ZG4-H4SOTH1X7J4ZRUZfadQKR1D48Rp?usp=sharing)
 - **Documentation & Assets Folder (Google Drive):** [Open Project Docs](https://drive.google.com/drive/folders/14tIy2F5LwQ8Xqw4YHq87z_NN7Du9NlBT?usp=sharing)
+
+## Visual Architecture & Structure
+
+![DocFinder Architecture & Workflow](workflow-architecture.jpeg)
+![DocFinder Repository & Folder Structure](project-structure.jpeg)
 
 ## Tech Stack
 
