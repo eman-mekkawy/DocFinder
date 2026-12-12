@@ -115,14 +115,78 @@ A responsive full-stack web application designed to bridge the gap between patie
 
 ### Backend Setup (`DocFinder-1/`)
 1. Install dependencies:
-   ```bash
-   cd DocFinder-1
-   npm install
-   Configure environment variables in .env (PORT, MONGO_URI, JWT_SECRET).Seed initial data (if applicable):Bashnpm run seed
-Start the backend server:Bashnpm run dev
-The API runs on http://localhost:5000 (health check: GET http://localhost:5000/api/health).Frontend Setup (docfinder-app/)Install dependencies:Bashcd docfinder-app
+
+```bash
+cd DocFinder-1
 npm install
-Start the development server:Bashnpm run dev
-The app runs on http://localhost:5173.Run linting and production build checks:Bashnpx eslint src
+```
+
+2. Configure environment variables in `.env` (`PORT`, `MONGO_URI`, `JWT_SECRET`).
+3. Seed initial data (if applicable):
+
+```bash
+npm run seed
+```
+
+4. Start the backend server:
+
+```bash
+npm run dev
+```
+
+The API runs on `http://localhost:5000` (health check: `GET http://localhost:5000/api/health`).
+
+### Frontend Setup (`docfinder-app/`)
+1. Install dependencies:
+
+```bash
+cd docfinder-app
+npm install
+```
+
+2. Start the development server:
+
+```bash
+npm run dev
+```
+
+The app runs on `http://localhost:5173`.
+3. Run linting and production build checks:
+
+```bash
+npx eslint src
 npm run build
-API EndpointsMethod & PathDescriptionGET /api/healthHealth check with database connection statusPOST /api/auth/signupRegister a new userPOST /api/auth/loginAuthenticate user and issue tokenGET /api/auth/meGet current authenticated user profilePUT /api/auth/profileUpdate current user profileGET /api/usersGet all users (admin)GET /api/users/:idGet user by IDPUT /api/users/:idUpdate user by IDGET /api/clinicsGet all clinicsGET /api/clinics/:idGet clinic details by IDGET /api/doctorsGet doctors list with filtersGET /api/doctors/:idGet doctor profile by IDPOST /api/appointmentsBook a new appointmentGET /api/appointmentsGet user appointmentsPUT /api/appointments/:idReschedule or cancel an appointmentGET /api/admin/analyticsGet admin analytics and reportsGET /api/recordsGet medical records based on role/accessGET /api/reviewsGet doctor reviewsVerification & NotesQuality Checks: Frontend ESLint (npx eslint src), Vite production build (npm run build), and backend syntax checks (node --check) are verified.UI & Preferences: Supports light/dark theme (docfinder_theme) and language (docfinder_lang) preferences with modular stylesheets.Security: Keep .env files and credentials out of version control; ensure Drive folders are shared appropriately (Anyone with the link for viewers).🩺 DocFinder — Connecting patients with the care they need, efficiently and conveniently.
+```
+
+## API Endpoints
+
+| Method & Path | Description |
+| --- | --- |
+| `GET /api/health` | Health check with database connection status |
+| `POST /api/auth/signup` | Register a new user |
+| `POST /api/auth/login` | Authenticate user and issue token |
+| `GET /api/auth/me` | Get current authenticated user profile |
+| `PUT /api/auth/profile` | Update current user profile |
+| `GET /api/users` | Get all users (admin) |
+| `GET /api/users/:id` | Get user by ID |
+| `PUT /api/users/:id` | Update user by ID |
+| `GET /api/clinics` | Get all clinics |
+| `GET /api/clinics/:id` | Get clinic details by ID |
+| `GET /api/doctors` | Get doctors list with filters |
+| `GET /api/doctors/:id` | Get doctor profile by ID |
+| `POST /api/appointments` | Book a new appointment |
+| `GET /api/appointments` | Get user appointments |
+| `PUT /api/appointments/:id` | Reschedule or cancel an appointment |
+| `GET /api/admin/analytics` | Get admin analytics and reports |
+| `GET /api/records` | Get medical records based on role/access |
+| `GET /api/reviews` | Get doctor reviews |
+
+## Verification & Notes
+
+- **Quality Checks:** Frontend ESLint (`npx eslint src`), Vite production build (`npm run build`), and backend syntax checks (`node --check`) are verified.
+- **UI & Preferences:** Supports light/dark theme (`docfinder_theme`) and language (`docfinder_lang`) preferences with modular stylesheets.
+- **Security:** Keep `.env` files and credentials out of version control; ensure Drive folders are shared appropriately (`Anyone with the link` for viewers).
+
+---
+
+🩺 **DocFinder** — Connecting patients with the care they need, efficiently and conveniently.
