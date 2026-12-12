@@ -5,7 +5,7 @@ A responsive full-stack web application designed to bridge the gap between patie
 
 ## Live Deployment & Cloud Infrastructure
 
-- **Frontend (`docfinder-app` — Vercel):** [https://doc-finder-sandy-ten.vercel.app](https://doc-finder-sandy-ten.vercel.app)
+- **Frontend (`docfinder-app` — Vercel):** [https://doc-finder-sandy-ten.vercel.app](https://doc-finder-liard.vercel.app)
 - **Backend API (`DocFinder-1` — Railway):** [https://docfinder-production-6c674466.up.railway.app](https://docfinder-production-6c674466.up.railway.app) (Health Check: `https://docfinder-production-6c674466.up.railway.app/api/health`)
 - **Database:** MongoDB Atlas (Cloud MongoDB cluster)
 - **Complete Project Drive Folder (Google Drive):** [Open DocFinder Drive](https://drive.google.com/drive/folders/11ANuFCsbFZ5MkSxK6atELJLOORMBExPd?usp=sharing)
